@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Explorer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1>City Explorer</h1>
+        <nav class="menu">
+            <a href="#destinatii">Destinații</a>
+            <a href="#planifica">Planifică</a>
+            <a href="#recomandari">Recomandări</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="destinatii">
+            <h2>Destinații</h2>
+            <div class="cards">
+                <article class="card featured">
+                    <h3>Paris</h3>
+                    <p><strong>Țara:</strong> Franța</p>
+                    <p>Orașul luminilor, ideal pentru pasionații de artă și istorie.</p>
+                    <p><em>Durată recomandată:</em> 4 zile</p>
+                </article>
+                <article class="card">
+                    <h3>Lisabona</h3>
+                    <p><strong>Țara:</strong> Portugalia</p>
+                    <p>Un oraș vibrant, renumit pentru tramvaiele galbene și peisajele de coastă.</p>
+                    <p><em>Durată recomandată:</em> 3 zile</p>
+                </article>
+                <article class="card">
+                    <h3>Tokyo</h3>
+                    <p><strong>Țara:</strong> Japonia</p>
+                    <p>Un mix fascinant între tehnologie ultramodernă și tradiție seculară.</p>
+                    <p><em>Durată recomandată:</em> 7 zile</p>
+                </article>
+                <article class="card">
+                    <h3>Roma</h3>
+                    <p><strong>Țara:</strong> Italia</p>
+                    <p>Un muzeu în aer liber care găzduiește ruine și monumente antice impresionante.</p>
+                    <p><em>Durată recomandată:</em> 4 zile</p>
+                </article>
+                <article class="card">
+                    <h3>New York</h3>
+                    <p><strong>Țara:</strong> Statele Unite ale Americii</p>
+                    <p>Metropola care nu doarme niciodată, cu zgârie-nori și viață culturală intensă.</p>
+                    <p><em>Durată recomandată:</em> 5 zile</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="planifica">
+            <h2>Planifică excursia</h2>
+            <form action="#" method="GET">
+                <label for="name">Nume</label>
+                <input id="name" name="name" type="text" required>
+
+                <label for="destination">Destinație</label>
+                <select id="destination" name="destination" required>
+                    <option value="">Alege...</option>
+                    <option value="Paris">Paris</option>
+                    <option value="Lisabona">Lisabona</option>
+                    <option value="Tokyo">Tokyo</option>
+                    <option value="Roma">Roma</option>
+                    <option value="New York">New York</option>
+                </select>
+
+                <label for="days">Număr de zile</label>
+                <input id="days" name="days" type="number" min="1" required>
+
+                <button type="submit">Planifică excursia</button>
+            </form>
+        </section>
+
+        <section id="recomandari">
+            <h2>Recomandări de călătorie</h2>
+            <ul>
+                <li>Verifică valabilitatea documentelor cu cel puțin câteva luni înainte de plecare.</li>
+                <li>Achiziționează biletele pentru atracțiile turistice majore în avans pentru a evita cozile.</li>
+                <li>Descarcă hărțile orașelor în modul offline pentru a economisi datele mobile.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        Matei, 2026
+    </footer>
+</body>
+</html>
