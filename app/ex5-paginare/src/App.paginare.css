@@ -1,0 +1,9 @@
+/* Ex. 5 - optional, se adauga la finalul src/App.css */
+.paginare {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  color: #4b5563;
+}
