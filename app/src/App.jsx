@@ -5,7 +5,7 @@ import ListaDestinatii from './components/ListaDestinatii.jsx'
 import FormularDestinatie from './components/FormularDestinatie.jsx'
 import Rezumat from './components/Rezumat.jsx'
 import Cautare from './components/Cautare.jsx'
-import PanouStatistici from './components/PanouStatistici.jsx' // temporar, ex. 4
+import PanouStatistici from './components/PanouStatistici.jsx' // lucrarea 5, cifrele vin din /api/statistici
 import './App.css'
 
 export default function App() {
@@ -96,7 +96,6 @@ export default function App() {
   return (
     <main>
       <h1>City Explorer</h1>
-      {/* <PanouStatistici /> */}
       {!incarcare && !eroare && (
         <>
           <Rezumat
@@ -107,6 +106,7 @@ export default function App() {
           <FormularDestinatie onAdd={handleAdd} seTrimite={seTrimite} />
           {eroareActiune && <p className="stare eroare">{eroareActiune}</p>}
           <Cautare valoare={cautare} onChange={setCautare} />
+          <PanouStatistici />
         </>
       )}
       {continut}

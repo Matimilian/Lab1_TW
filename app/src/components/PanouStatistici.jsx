@@ -1,47 +1,33 @@
-// Exercitiul 4 - varianta CORECTATA (cele cinci greseli de cod reparate)
+// Lucrarea 5 - panoul de statistici: cifrele se calculeaza in SQL (COUNT, SUM),
+// pe server, la ruta /api/statistici; componenta doar le cere si le afiseaza.
 import { useEffect, useState } from 'react'
+import { getStatistici } from '../api/statistici.js'
 
 export default function PanouStatistici() {
-  const [destinatii, setDestinatii] = useState([])
-  const [incarcare, setIncarcare] = useState(true)
-  const [eroare, setEroare] = useState(null)
   const [prag, setPrag] = useState('3')
+  const [tara, setTara] = useState('')
+  const [statistici, setStatistici] = useState(null)
+  const [eroare, setEroare] = useState(null)
 
   useEffect(() => {
+    let anulat = false
+
     async function incarca() {
       try {
-        const response = await fetch('http://localhost:3001/destinatii')
-
-        if (!response.ok) {
-          throw new Error(`Serverul a răspuns cu ${response.status}`)
-        }
-
-        const date = await response.json()
-        setDestinatii(date)
+        setEroare(null)
+        const date = await getStatistici(prag, tara.trim())
+        if (!anulat) setStatistici(date)
       } catch (err) {
-        setEroare(err.message)
-      } finally {
-        // Greseala 5: era in try, deci la eroare ramanea pe "Se incarca..."
-        setIncarcare(false)
+        if (!anulat) setEroare(err.message)
       }
     }
 
     incarca()
-  }, [])
-
-  if (incarcare) {
-    return <p className="stare">Se încarcă statisticile...</p>
-  }
-
-  if (eroare) {
-    return <p className="stare eroare">Statistici indisponibile: {eroare}</p>
-  }
-
-  // Greseala 3: era > ("cel putin" inseamna >=), Porto (3 zile) lipsea
-  const filtrate = destinatii.filter((d) => d.zile >= Number(prag))
-  // Greseala 1: totalul era calculat din toate destinatiile, nu din cele filtrate
-  const totalZile = filtrate.reduce((suma, d) => suma + d.zile, 0)
-  const medie = filtrate.length === 0 ? 0 : totalZile / filtrate.length
+    // un raspuns vechi, sosit dupa o tasta noua, nu mai suprascrie starea
+    return () => {
+      anulat = true
+    }
+  }, [prag, tara])
 
   return (
     <section className="panou">
@@ -49,25 +35,30 @@ export default function PanouStatistici() {
 
       <label>
         Cel puțin{' '}
-        <input
-          type="number"
-          value={prag}
-          // Greseala 4: onChange={setPrag} punea in stare obiectul eveniment
-          onChange={(event) => setPrag(event.target.value)}
-        />{' '}
+        <input type="number" min="1" value={prag} onChange={(e) => setPrag(e.target.value)} />{' '}
         zile
+      </label>{' '}
+      <label>
+        Țara{' '}
+        <input
+          className="panou-tara"
+          placeholder="toate"
+          value={tara}
+          onChange={(e) => setTara(e.target.value)}
+        />
       </label>
 
-      {/* Greseala 2: era filtrate.length && ..., adevarat tocmai cand lista NU e goala */}
-      {filtrate.length === 0 && (
-        <p className="gol">Nicio destinație cu cel puțin {prag} zile.</p>
+      {eroare && <p className="stare eroare">Statistici indisponibile: {eroare}</p>}
+
+      {!eroare && statistici && statistici.destinatii === 0 && (
+        <p className="gol">Nicio destinație care să respecte filtrul.</p>
       )}
 
-      {filtrate.length > 0 && (
+      {!eroare && statistici && statistici.destinatii > 0 && (
         <ul>
-          <li>Destinații: {filtrate.length}</li>
-          <li>Total zile: {totalZile}</li>
-          <li>Media: {medie.toFixed(1)} zile</li>
+          <li>Destinații: {statistici.destinatii}</li>
+          <li>Total zile: {statistici.zile}</li>
+          <li>Media: {statistici.medie.toFixed(1)} zile</li>
         </ul>
       )}
     </section>
